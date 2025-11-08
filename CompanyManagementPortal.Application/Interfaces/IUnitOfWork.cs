@@ -1,12 +1,15 @@
-﻿namespace CompanyManagementPortal.Interfaces
+﻿using CompanyManagementPortal.Application.Interfaces;
+
+namespace CompanyManagementPortal.Interfaces
 {
-    public interface IUnitOfWork : IDisposable
+    public interface IUnitOfWork
     {
         IUserRepository Users { get; }
-        IUserRepository Employees { get; }
-        IUserRepository Departments { get; }
-        IUserRepository Salaries { get; }
-        IUserRepository LeaveRequests { get; }
+        IEmployeeRepository Employees { get; }
+        IDepartmentRepository Departments { get; }
+        ISalaryRepository Salaries { get; }
+        ILeaveRequestRepository LeaveRequests { get; }
+
         Task<int> CompleteAsync();
     }
 }

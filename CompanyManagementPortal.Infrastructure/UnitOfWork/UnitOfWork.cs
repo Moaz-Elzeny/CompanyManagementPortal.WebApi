@@ -1,24 +1,35 @@
-﻿using CompanyManagementPortal.Interfaces;
+﻿using CompanyManagementPortal.Application.Interfaces;
+using CompanyManagementPortal.Interfaces;
 
 namespace CompanyManagementPortal.Infrastructure
 {
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly IAppDbContext _context;
         public IUserRepository Users { get; }
+        public IEmployeeRepository Employees { get; }
+        public IDepartmentRepository Departments { get; }
+        public ISalaryRepository Salaries { get; }
+        public ILeaveRequestRepository LeaveRequests { get; }
 
-        public UnitOfWork(IAppDbContext context, IUserRepository users)
+        private readonly IAppDbContext _context;
+
+        public UnitOfWork(
+            IAppDbContext context,
+            IUserRepository users,
+            IEmployeeRepository employees,
+            IDepartmentRepository departments,
+            ISalaryRepository salaries,
+            ILeaveRequestRepository leaveRequests)
         {
             _context = context;
             Users = users;
+            Employees = employees;
+            Departments = departments;
+            Salaries = salaries;
+            LeaveRequests = leaveRequests;
         }
 
-        public async Task<int> CompleteAsync() => await _context.SaveChangesAsync();
-
-        public void Dispose()
-        {
-            // _context does not implement IDisposable, so do not call Dispose on it.
-            GC.SuppressFinalize(this);
-        }
+        public Task<int> CompleteAsync() => _context.SaveChangesAsync();
     }
+
 }

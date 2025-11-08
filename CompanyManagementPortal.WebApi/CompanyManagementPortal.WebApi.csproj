@@ -13,10 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\CompanyManagementPortal.Application\CompanyManagementPortal.Application.csproj" />
     <ProjectReference Include="..\CompanyManagementPortal.Infrastructure\CompanyManagementPortal.Infrastructure.csproj" />
   </ItemGroup>
